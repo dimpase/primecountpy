@@ -58,6 +58,8 @@ jobs:
     - name: Build with bundled primecount
       if: matrix.os != 'macos-latest' && matrix.os != 'darwin-27'
       run: uv sync --frozen --inexact -v --no-build-isolation --no-editable --config-settings=builddir=builddir
+    - name: Test installed Cython sources
+      run: uv run --no-sync python test_sources.py
     - name: Test
       run: |
         cd builddir
