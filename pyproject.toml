@@ -56,7 +56,8 @@ enable = ["cpython-freethreading"]
 skip = ["*-win32", "cp313t-*"]
 #test-groups = ["dev"]
 build-frontend = "build[uv]"
-test-command = "python -c \"from primecountpy import nth_prime, prime_pi; assert prime_pi(1000) == 168; assert nth_prime(168) == 997\""
+test-command = "python test_sources.py"
+test-sources = ["test_sources.py"]
 
 [tool.cibuildwheel.windows]
 repair-wheel-command = "uv tool run --from delvewheel delvewheel repair -w {dest_dir} {wheel}"

@@ -47,6 +47,7 @@ primecount_pyx = 'src/primecountpy/primecount.pyx'
 py.install_sources(
     'src/primecountpy/__init__.py',
     'src/primecountpy/defs.pxd',
+    primecount_pyx,
     subdir: 'primecountpy',
 )
 
